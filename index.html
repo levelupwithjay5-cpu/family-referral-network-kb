@@ -446,6 +446,7 @@
       <div class="nav-group-title">Sites</div>
       <ul>
         <li><a href="#edit-website"><span class="dot-video"></span>Editing Your Website</a></li>
+        <li><a href="#seo-ai-search"><span class="dot-video"></span>SEO &amp; AI search optimization</a></li>
       </ul>
     </div>
 
@@ -730,6 +731,14 @@
       </div>
     </section>
 
+    <section class="kb-section" id="seo-ai-search">
+      <div class="group-label">Sites</div>
+      <h2>SEO &amp; AI search optimization</h2>
+      <div class="video-frame">
+        <iframe src="https://player.vimeo.com/video/1227516485" title="SEO &amp; AI search optimization" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </section>
+
     <section class="kb-section" id="power-dialer">
       <div class="group-label">Power Dialer</div>
       <h2>Using the Power Dialer</h2>
@@ -845,27 +854,65 @@
     navToggle.setAttribute('aria-expanded', open);
   });
   sidebar.addEventListener('click', (e) => {
-    if(e.target.tagName === 'A' && window.innerWidth <= 880){
+    if(e.target.closest('a') && window.innerWidth <= 880){
       sidebar.classList.remove('open');
       navToggle.setAttribute('aria-expanded', 'false');
     }
   });
 
-  // Scrollspy
+  // Keep the selected link stable during anchor scrolling; track manual scrolling by position.
   const navLinks = Array.from(document.querySelectorAll('.sidebar a[href^="#"]'));
   const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  const spy = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      const id = '#' + entry.target.id;
-      const link = navLinks.find(a => a.getAttribute('href') === id);
-      if(!link) return;
-      if(entry.isIntersecting){
-        navLinks.forEach(a => a.classList.remove('active'));
-        link.classList.add('active');
-      }
+  let anchorTarget = null;
+  let scrollTimer;
+  let scrollFrame;
+
+  function setActiveSection(id){
+    navLinks.forEach(link => {
+      const active = link.getAttribute('href') === '#' + id;
+      link.classList.toggle('active', active);
+      if(active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     });
-  }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
-  sections.forEach(s => spy.observe(s));
+  }
+
+  function updateActiveSection(){
+    if(anchorTarget) return;
+    let current = sections[0];
+    for(const section of sections){
+      const offset = parseFloat(getComputedStyle(section).scrollMarginTop) || 78;
+      if(section.getBoundingClientRect().top <= offset + 2) current = section;
+      else break;
+    }
+    if(window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2){
+      current = sections[sections.length - 1];
+    }
+    if(current) setActiveSection(current.id);
+  }
+
+  function selectAnchor(hash){
+    const target = sections.find(section => '#' + section.id === hash);
+    if(!target) return;
+    anchorTarget = target;
+    setActiveSection(target.id);
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => { anchorTarget = null; }, 200);
+  }
+  navLinks.forEach(link => link.addEventListener('click', event => {
+    if(event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    selectAnchor(link.getAttribute('href'));
+  }));
+  window.addEventListener('hashchange', () => selectAnchor(location.hash));
+  window.addEventListener('scroll', () => {
+    cancelAnimationFrame(scrollFrame);
+    scrollFrame = requestAnimationFrame(updateActiveSection);
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => { anchorTarget = null; updateActiveSection(); }, 150);
+  }, { passive: true });
+  window.addEventListener('resize', updateActiveSection);
+  window.addEventListener('load', updateActiveSection);
+  selectAnchor(location.hash);
+  updateActiveSection();
 
   // Video request modal
   const videoRequestOverlay = document.getElementById('videoRequestOverlay');
