@@ -402,7 +402,7 @@
         <li><a href="#overview">Overview</a></li>
         <li><a href="#features"><span class="dot-video"></span>FRN Features</a></li>
         <li><a href="#billing">Subscription &amp; Billing</a></li>
-        <li><a href="#fees">SMS / Calls / Email Fees</a></li>
+        <li><a href="#fees">SMS / Calls / Email / Ask AI Fees</a></li>
       </ul>
     </div>
 
@@ -557,8 +557,8 @@
 
     <section class="kb-section" id="fees">
       <div class="group-label">Getting Started</div>
-      <h2>FRN SMS / Calls / Email Fees</h2>
-      <p class="lede">This guide explains how texts, calls, and emails sent through FRN are billed. These are usage-based charges on top of your subscription — you're only billed for what's actually sent or received.</p>
+      <h2>FRN SMS / Calls / Email / Ask AI Fees</h2>
+      <p class="lede">This guide explains how texts, calls, emails, and Ask AI sessions used through FRN are billed. These are usage-based charges on top of your subscription — you're only billed for what's actually sent or received.</p>
 
       <h3 class="sub">Text messages (SMS)</h3>
       <table class="fees">
@@ -603,13 +603,41 @@
         <li>10,000 emails/month ≈ a few dollars</li>
       </ul>
 
+      <h3 class="sub">Ask AI</h3>
+      <p class="lede">Ask AI usage in FRN is billed based on the <strong>work performed</strong>, not simply the number of prompts you submit. The cost of a session depends on how complex the request is, how many AI operations are needed, and any content or actions generated along the way.</p>
+      <table class="fees">
+        <caption>What affects the cost of an Ask AI session</caption>
+        <thead><tr><th>Factor</th><th>Effect on cost</th></tr></thead>
+        <tbody>
+          <tr><td>Simple drafting (e.g., writing a short message)</td><td>Lowest</td></tr>
+          <tr><td>Content generation with structured artifacts (charts, diagrams)</td><td>Higher</td></tr>
+          <tr><td>Multi-step workflows with approvals and platform actions</td><td>Higher</td></tr>
+          <tr><td>Image or other generated media</td><td>Usually the highest</td></tr>
+        </tbody>
+      </table>
+      <p class="lede">Other things that add to usage: the number of reasoning steps, external data retrieval, platform actions (such as creating email templates), and approval requests (which add reasoning and rendering).</p>
+      <table class="fees">
+        <caption>Example Ask AI session costs</caption>
+        <thead><tr><th>Example session</th><th>Session cost</th></tr></thead>
+        <tbody>
+          <tr><td>Product import and currency update (15 turns, 2 user messages, approval cards)</td><td>$1.1757</td></tr>
+          <tr><td>Fitness funnel and email template creation (3 user messages, 3 email templates created)</td><td>$0.6992</td></tr>
+          <tr><td>Multi-channel event campaign (6 user messages, AI-generated image, approval cards, structured artifacts)</td><td>$2.9271</td></tr>
+        </tbody>
+      </table>
+      <ul class="bullets">
+        <li>Images generally cost more than text.</li>
+        <li>Some actions require connected integrations, permissions, or manual setup before Ask AI can complete them.</li>
+      </ul>
+
       <div class="tip">
         <strong>Tips to manage costs</strong>
         <ul>
           <li>Keep SMS messages under 160 plain-text characters (avoid emojis) to stay within a single segment.</li>
           <li>Batch sends where possible — sending in bulk doesn't reduce per-unit cost, but helps with predictable planning.</li>
           <li>Use keyword automations (e.g., "Reply STOP") instead of live calls where appropriate — text automation is generally the lower-cost channel.</li>
-          <li>Review your usage monthly to catch any unexpected spikes in call minutes or MMS sends.</li>
+          <li>Keep Ask AI requests focused. Simple drafting costs the least, while image generation and multi-step actions with approvals cost more.</li>
+          <li>Review your usage monthly to catch any unexpected spikes in call minutes, MMS sends, or Ask AI sessions.</li>
         </ul>
       </div>
       <p class="fine-print">Note: All figures above are estimated and may vary based on your specific account setup, region, and carrier fees. For an exact, up-to-date rate, always refer to your account's usage/wallet dashboard.</p>
